@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPC Control Chart Calculator | Quality Engineering Tools</title><meta name="description" content="Plot Shewhart variable and attribute control charts, estimate control limits and identify points outside the limits."><link rel="canonical" href="https://hoonkj.github.io/spc-control-chart-calculator/en.html"><link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/spc-control-chart-calculator/"><link rel="alternate" hreflang="en" href="https://hoonkj.github.io/spc-control-chart-calculator/en.html"><style>*{box-sizing:border-box}:root{--navy:#123347;--ink:#203b4b;--muted:#597080;--teal:#086b69;--line:#dbe6e9;--bg:#f1f6f7}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}header{background:var(--navy);color:#fff;padding:27px 20px 34px}.wrap,main{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:#b6e3df;font-size:12px;font-weight:700;letter-spacing:1.7px}.lang{color:#fff;border:1px solid #7aa2ad;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:13px}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.65px;margin:12px 0 9px}header p{margin:0;color:#d4e7eb}main{padding:20px 18px 30px}.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #12334708}h2{font-size:20px;margin:0 0 15px}h3{font-size:15px;color:var(--teal);margin:15px 0 9px}label{display:block;font-size:13px;font-weight:650;margin:0 0 5px}input,select,button{font:inherit}input,select{width:100%;min-width:0;border:1px solid #b7c9d0;background:#fff;color:var(--ink);border-radius:8px;padding:10px}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #80c5c0;outline-offset:2px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);margin:8px 0 12px}button{cursor:pointer;background:white;border:1px solid #b7c9d0;border-radius:8px;padding:10px 13px;font-weight:650;color:var(--ink)}button.primary{background:var(--teal);border-color:var(--teal);color:white;flex:1}button:hover{filter:brightness(.97)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.metric{min-width:0;background:#e9f5f2;border:1px solid #daeae5;border-radius:11px;padding:13px}.metric small{color:#476775;font-size:12px}.metric strong{display:block;font-size:clamp(23px,3.6vw,34px);color:var(--teal);line-height:1.18;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:6px 0}.metric .sub{font-size:12px;color:var(--muted)}.decision{border:1px solid #dce6e9;border-radius:10px;padding:13px;margin:0 0 12px;background:#f1f6f7}.decision strong{display:block;font-size:24px;line-height:1.2;margin:4px 0}.decision.good{background:#e9f5f2;color:#12664e;border-color:#d1e9df}.decision.bad{background:#fff0ed;color:#9c3c2a;border-color:#f3d6cd}.notice,.error{background:#fff4e4;color:#775020;padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0}.error{background:#fcebe7;color:#8f2d21}.chartwrap{position:relative}canvas{display:block;width:100%;height:300px;max-width:100%;margin-top:8px}.chartkey{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--muted);font-size:12px}.chartkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:#466775}.notes li{color:#405867;margin:7px 0;font-size:14px}.notes ul{padding-left:21px}.notes a{color:var(--teal)}.footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 18px}#status{font-size:12px;color:var(--teal);min-height:15px}[hidden]{display:none!important}@media(max-width:830px){.layout{grid-template-columns:1fr}header{padding:22px 16px 26px}main{padding:14px 10px}.panel{padding:16px}}@media(max-width:380px){.grid2{grid-template-columns:1fr}canvas{height:265px}}@media print{body{background:white}header{background:white;color:var(--navy);padding:8px 0}header p,.brand{color:var(--ink)}.lang,.actions,.footer,#status,#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}.layout{display:block}.panel{box-shadow:none;break-inside:avoid}main{padding:0}canvas{height:250px}}
+textarea{display:block;width:100%;min-height:280px;resize:vertical;padding:12px;border:1px solid #b7c9d0;border-radius:8px;color:var(--ink);font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:4}textarea:focus-visible{outline:3px solid #80c5c0;outline-offset:2px}.formgroup{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}.summary{background:#f1f6f7;border-radius:10px;padding:12px;margin-bottom:13px;color:var(--muted);font-size:13px}.chart{width:100%;display:block;background:#fbfdfd;border:1px solid var(--line);border-radius:10px}.chart text{font:12px system-ui,sans-serif;fill:#526b79}.chart .grid{stroke:#e0eaed;stroke-width:1}.chart .axis{stroke:#8fa6b2;stroke-width:1;fill:none}.chart .series{fill:none;stroke:#086b69;stroke-width:2;stroke-linejoin:round}.chart .limit{fill:none;stroke:#ba7b35;stroke-width:1.5;stroke-dasharray:5 4}.chart .center{fill:none;stroke:#567b9e;stroke-width:1.5;stroke-dasharray:6 4}.chart .phase{stroke:#a9a9a9;stroke-width:1;stroke-dasharray:3 3}.chartkey{margin:7px 0 13px}.metric strong{font-size:clamp(22px,3vw,29px)}.submetric{color:var(--muted);font-size:12px}.stale{font-size:13px;color:#775020}.flag td{background:#fff0ed;color:#963c2c}.tablewrap table{min-width:680px}th,td{font-variant-numeric:tabular-nums}.tablewrap{max-height:430px;overflow:auto}.tablewrap th{position:sticky;top:0;background:#edf4f5;z-index:1}.notes a{display:inline-block;margin:3px 10px 3px 0}.chartinfo{font-size:13px;color:var(--muted);margin:6px 0 10px}.resultsnote{margin:8px 0;font-size:13px}.notes li{overflow-wrap:anywhere}@media print{.inputpanel,.filter{display:none!important}.tablewrap{max-height:none;overflow:visible}.tablewrap th{position:static}table{min-width:0!important}.chart{max-height:250px}.panel{break-inside:auto}.metric,.chart,tr{break-inside:avoid}}
+</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px;width:auto;max-width:100%;margin:0;box-sizing:border-box}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><span class="brand">QUALITY ENGINEERING TOOLS</span><a class="lang" href="./index.html" data-t="lang">한국어</a></div><h1>SPC Control Chart Calculator</h1><p>Plot Shewhart variable and attribute control charts, estimate control limits and identify points outside the limits.</p></div></header>
+<main><div class="layout">
+<section class="panel inputpanel"><h2 data-t="input">Control chart inputs</h2><form id="form" novalidate><label for="type" data-t="type">Chart type</label><select id="type"><option value="xr" data-t="xr">X̄–R (mean / range)</option><option value="xs" data-t="xs">X̄–S (mean / standard deviation)</option><option value="imr" data-t="imr">I–MR (individual / moving range)</option><option value="p" data-t="p">P (fraction nonconforming)</option><option value="np" data-t="np">NP (nonconforming units)</option><option value="c" data-t="c">C (nonconformities per fixed inspection unit)</option><option value="u" data-t="u">U (nonconformities per unit)</option></select><p class="hint" id="description"></p>
+<label for="data" data-t="data">Paste measurement or count data</label><textarea id="data" rows="14" aria-describedby="format" spellcheck="false" autocomplete="off"></textarea><p class="hint" id="format"></p>
+<div class="formgroup"><label for="baseline" data-t="baseline">Number of initial baseline rows (optional)</label><input id="baseline" type="number" step="1" min="2" placeholder=""><p class="hint" data-t="baselineNote">Leave blank to estimate limits from all rows. Enter the number of initial rows to calculate fixed baseline parameters and monitor subsequent rows. Use stable, representative baseline data.</p></div>
+<div class="actions"><button class="primary" type="submit" data-t="calc">Calculate control charts</button><button type="button" id="reset" data-t="reset">Load example for selected chart</button></div><p class="error" id="error" role="alert" hidden></p><p class="stale" id="stale" data-t="stale" hidden>Inputs changed. Calculate again or load the example for the selected chart.</p></form></section>
+<section class="panel" id="results" aria-live="polite" hidden><h2 data-t="results">Control chart results</h2><div class="summary" id="summary"></div>
+<div class="grid2"><div class="metric"><small data-t="groups">Rows / subgroups</small><strong id="groupCount"></strong><div class="sub" id="baseCount"></div></div><div class="metric"><small data-t="signals">Points outside control limits</small><strong id="signalCount"></strong><div class="sub" id="signalNote"></div></div></div>
+<p class="notice" id="notice" hidden></p><div id="charts"></div><div class="chartkey"><span><i style="background:#086b69"></i><span data-t="value">Value</span></span><span><i style="background:#567b9e"></i>CL</span><span><i style="background:#ba7b35"></i>UCL / LCL</span><span><i style="background:#ad372e"></i><span data-t="signal">Outside limit</span></span></div><p class="hint" data-t="chartNote">Red points are strictly outside the 3-sigma limits. A vertical dashed line separates baseline and monitoring rows. MR starts at row 2. P and U limits may vary by row.</p>
+<div class="actions"><button type="button" id="copy" data-t="copy">Copy results</button><button type="button" id="csv" data-t="csv">Export chart data CSV</button><button type="button" id="print" data-t="print">Print / save PDF</button></div><p id="status" role="status"></p></section></div>
+<section class="panel" id="detail" hidden><h2 data-t="detail">Point-by-point results</h2><div class="filter"><label><input type="checkbox" id="only" style="width:auto;margin-right:6px"><span data-t="only">Show only points outside the limits</span></label></div><p class="hint" data-t="detailNote">Each chart has its own row-by-row values and limits. CSV exports all points regardless of this filter.</p><div class="tablewrap"><table><thead><tr><th data-t="chartName">Chart</th><th data-t="row">Row / subgroup</th><th data-t="phase">Period</th><th data-t="value">Value</th><th>LCL</th><th>CL</th><th>UCL</th><th data-t="status">Status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel notes"><h2 data-t="rules">Method and limitations</h2><ul id="rules"></ul><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm" target="_blank" rel="noopener noreferrer" data-t="ref1">NIST: X̄–R / X̄–S</a><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm" target="_blank" rel="noopener noreferrer" data-t="ref2">NIST: I–MR</a><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm" target="_blank" rel="noopener noreferrer" data-t="ref3">NIST: P chart</a><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm" target="_blank" rel="noopener noreferrer" data-t="ref4">NIST: counts of nonconformities</a></section></main><footer class="footer" data-t="footer">Quality Engineering Tools · Free calculator · Input data stay in your browser.</footer>
+<script>
+'use strict';
+const t={"title": "SPC Control Chart Calculator", "desc": "Plot Shewhart variable and attribute control charts, estimate control limits and identify points outside the limits.", "lang": "한국어", "input": "Control chart inputs", "type": "Chart type", "xr": "X̄–R (mean / range)", "xs": "X̄–S (mean / standard deviation)", "imr": "I–MR (individual / moving range)", "p": "P (fraction nonconforming)", "np": "NP (nonconforming units)", "c": "C (nonconformities per fixed inspection unit)", "u": "U (nonconformities per unit)", "data": "Paste measurement or count data", "baseline": "Number of initial baseline rows (optional)", "baselineNote": "Leave blank to estimate limits from all rows. Enter the number of initial rows to calculate fixed baseline parameters and monitor subsequent rows. Use stable, representative baseline data.", "calc": "Calculate control charts", "reset": "Load example for selected chart", "stale": "Inputs changed. Calculate again or load the example for the selected chart.", "results": "Control chart results", "groups": "Rows / subgroups", "signals": "Points outside control limits", "signalNote": "Across charts", "signal": "Outside limit", "value": "Value", "chartName": "Chart", "row": "Row / subgroup", "phase": "Period", "base": "Baseline", "monitor": "Monitoring", "status": "Status", "above": "Above UCL", "below": "Below LCL", "inside": "Within limits", "noSignals": "No points outside the control limits.", "chartNote": "Red points are strictly outside the 3-sigma limits. A vertical dashed line separates baseline and monitoring rows. MR starts at row 2. P and U limits may vary by row.", "copy": "Copy results", "csv": "Export chart data CSV", "print": "Print / save PDF", "detail": "Point-by-point results", "only": "Show only points outside the limits", "detailNote": "Each chart has its own row-by-row values and limits. CSV exports all points regardless of this filter.", "rules": "Method and limitations", "ref1": "NIST: X̄–R / X̄–S", "ref2": "NIST: I–MR", "ref3": "NIST: P chart", "ref4": "NIST: counts of nonconformities", "footer": "Quality Engineering Tools · Free calculator · Input data stay in your browser.", "generalFormat": "No column headings or thousands separators. Use a decimal point; separate columns with commas, tabs or semicolons. Maximum 500 rows. Blank lines are ignored. Changing chart type preserves user-edited data.", "rowCount": "Enter 2–500 rows (3–500 for I–MR).", "badRow": "Invalid input, row:", "badSize": "Use equal subgroup sizes (2–10 for X̄–R; 2–100 for X̄–S).", "npSize": "NP requires the same inspected sample size on every row. Use P for varying sample sizes.", "badBase": "Baseline must be an integer from 2 (3 for I–MR) to the number of rows, or leave blank.", "smallBase": "Fewer than 20 baseline rows: control limits may be unreliable. Collect more representative data.", "zeroWidth": "At least one chart has zero-width limits. Check measurement resolution or baseline variability before using these limits.", "poissonSmall": "Some expected counts are below 5: symmetric 3-sigma Poisson approximations can be unreliable.", "binomialSmall": "Some expected nonconforming or conforming counts are below 5: normal-approximation binomial limits can be unreliable.", "baseSignals": "The baseline contains points outside the limits. Investigate special causes before adopting its limits; no points were automatically deleted.", "perUnit": "per unit", "unit": "Unit", "model": "Shewhart 3-sigma limits; initial baseline estimates; outside-limit rule only.", "saved": "CSV prepared.", "copied": "Results copied.", "copyfail": "Clipboard unavailable. Export CSV instead.", "descs": {"xr": "Use equal-size rational subgroups of 2–10 measurements. Monitor subgroup means and ranges.", "xs": "Use equal-size rational subgroups of 2–100 measurements. Monitor subgroup means and sample standard deviations.", "imr": "Use individual observations in chronological order. Moving range uses two consecutive observations.", "p": "Use inspected and nonconforming units. Varying sample sizes are allowed. Each unit is classified once.", "np": "Use inspected and nonconforming units. Every sample must have the same inspected size.", "c": "Use counts of nonconformities in equal inspection opportunities (area, time, or unit). A unit may have multiple nonconformities.", "u": "Use exposure and nonconformity counts. Varying exposure is allowed when the detection opportunity per exposure unit is comparable."}, "formats": {"xr": "One row per subgroup; 2–10 numeric measurements per row.", "xs": "One row per subgroup; 2–100 numeric measurements per row.", "imr": "One measurement per row.", "p": "Two columns: inspected units, nonconforming units. Both integer counts; nonconforming ≤ inspected.", "np": "Two columns: inspected units, nonconforming units. Both integer counts; nonconforming ≤ inspected.", "c": "One nonnegative integer defect count per row.", "u": "Two columns: positive exposure (a number), nonnegative integer defect count."}, "rulesList": ["Use observations in collection order. X̄–R and X̄–S require equal-size rational subgroups. I–MR uses the absolute difference of successive values. Check independence, stable within-subgroup variation and the suitability of distribution assumptions.", "X̄–R uses standard rounded A₂, D₃, D₄ factors for n = 2–10; X̄–S uses c₄ and sample standard deviations. I–MR uses d₂ = 1.128 for two-point moving ranges and D₄ = 3.267.", "P / NP use binomial 3-sigma approximate limits and pooled nonconforming fraction. P limits use each row’s sample size; NP requires equal size. Limits are clipped to the feasible range.", "C / U use Poisson 3-sigma approximate limits. C assumes equal inspection opportunities; U uses total defects divided by total exposure and row-specific limits. Negative lower limits are set to zero. Low expected counts may require discrete probability limits.", "The baseline is either all rows or the selected initial segment. No points are excluded automatically. A signal is a point strictly outside a limit; a point on a limit is not flagged. Evaluate the dispersion chart before interpreting the mean chart.", "Control limits are not specification limits. No acceptance decision, Nelson/Western Electric run rules, automatic special-cause removal, or exact discrete limits are provided. Example data are for illustration only."]};
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+$('rules').innerHTML=t.rulesList.map(x=>'<li>'+x+'</li>').join('');
+const XBAR_R={2:[1.880,0,3.267],3:[1.023,0,2.575],4:[.729,0,2.282],5:[.577,0,2.115],6:[.483,0,2.004],7:[.419,.076,1.924],8:[.373,.136,1.864],9:[.337,.184,1.816],10:[.308,.223,1.777]};
+const sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>sum(a)/a.length;
+const c4=n=>{let v=n%2===0?Math.sqrt(2/Math.PI):Math.sqrt(Math.PI)/2;for(let k=n%2===0?2:3;k<n;k+=2)v*=k/Math.sqrt((k-1)*(k+1));return v;};
+function sample(type){
+ const a=Array.from({length:24},(_,i)=>{
+ const x=((i%7-3)*.025+((i*7)%5-2)*.014)*((type==='xr'||type==='xs') ? .2 : 1)+(i===22?.35:0);
+ if(type==='xr'||type==='xs')return Array.from({length:type==='xr'?5:12},(_,j)=>(10+x+((i*3+j*7)%11-5)*.011+(i===23?((j%2)*2-1)*.12:0)).toFixed(3)).join(',');
+ if(type==='imr')return (10+x+((i*3)%5-2)*.02).toFixed(3);
+ if(type==='p'||type==='np')return [type==='np'?100:80+20*(i%4),i===22?19:2+(i*7)%7+(i%3)].join(',');
+ if(type==='u')return [5+i%4,i===22?35:1+(i*3)%9].join(',');
+ return String(i===22?18:2+(i*3)%7+(i%3));
+ });
+ return a.join('\n');
+}
+function parse(type,raw){
+ const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(s=>s.trim()!=='');
+ if(lines.length<(type==='imr'?3:2)||lines.length>500)throw Error(t.rowCount);
+ const data=lines.map((line,i)=>{
+  const parts=line.split(/[\t,;]/).map(v=>v.trim());
+  if(parts.some(v=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(v)))throw Error(t.badRow+' '+(i+1));
+  const a=parts.map(Number);if(a.some(v=>!Number.isFinite(v)||Math.abs(v)>1e12||(v!==0&&Math.abs(v)<1e-12)))throw Error(t.badRow+' '+(i+1));
+  if(type==='imr'||type==='c'){
+   if(a.length!==1||type==='c'&&(!Number.isInteger(a[0])||a[0]<0||a[0]>1e9))throw Error(t.badRow+' '+(i+1));
+  }else if(type==='p'||type==='np'||type==='u'){
+   if(a.length!==2||a[0]<=0||a[0]>1e9||!Number.isInteger(a[1])||a[1]<0||a[1]>1e9||type!=='u'&&(!Number.isInteger(a[0])||a[1]>a[0])||type==='u'&&a[0]<1e-9)throw Error(t.badRow+' '+(i+1));
+  }
+  return a;
+ });
+ const n=data[0].length;
+ if(type==='xr'||type==='xs'){
+  if(n<2||n>(type==='xr'?10:100)||data.some(a=>a.length!==n))throw Error(t.badSize);
+ }
+ if(type==='np'&&data.some(a=>a[0]!==data[0][0]))throw Error(t.npSize);
+ return data;
+}
+function analyze(type,data,k){
+ const b=data.slice(0,k),charts=[],warnings=[];
+ if(k<20)warnings.push(t.smallBase);
+ const point=(i,v,cl,lcl,ucl)=>{
+  const eps=2*Number.EPSILON*Math.max(Math.abs(v),Math.abs(cl),Math.abs(lcl),Math.abs(ucl),Number.MIN_VALUE);
+  return {i,v,cl,lcl,ucl,flag:v>ucl+eps?'above':v<lcl-eps?'below':'inside',base:i<=k};
+ };
+ function fixed(name,values,cl,lcl,ucl,start=1,unit=''){
+  charts.push({name,unit,points:values.map((v,i)=>point(i+start,v,cl,lcl,ucl))});
+  if(ucl===lcl)warnings.push(t.zeroWidth);
+ }
+ if(type==='xr'||type==='xs'){
+  const n=data[0].length,mean=a=>a[0]+avg(a.map(v=>v-a[0]));
+  const x=data.map(mean),center=mean(x.slice(0,k));
+  if(type==='xr'){
+   const r=data.map(a=>Math.max(...a)-Math.min(...a)),rbar=avg(r.slice(0,k)),[a2,d3,d4]=XBAR_R[n];
+   fixed('X̄',x,center,center-a2*rbar,center+a2*rbar);fixed('R',r,rbar,d3*rbar,d4*rbar);
+  }else{
+   const s=data.map(a=>{const m=mean(a);return Math.sqrt(sum(a.map(v=>(v-m)**2))/(n-1));}),sbar=avg(s.slice(0,k)),c=c4(n),a3=3/(c*Math.sqrt(n)),f=3*Math.sqrt(1-c*c)/c;
+   fixed('X̄',x,center,center-a3*sbar,center+a3*sbar);fixed('S',s,sbar,Math.max(0,1-f)*sbar,(1+f)*sbar);
+  }
+ }else if(type==='imr'){
+  const x=data.map(a=>a[0]),center=x[0]+avg(x.slice(0,k).map(v=>v-x[0])),mr=x.slice(1).map((v,i)=>Math.abs(v-x[i])),mrb=avg(mr.slice(0,k-1));
+  fixed('I',x,center,center-3*mrb/1.128,center+3*mrb/1.128);fixed('MR',mr,mrb,0,3.267*mrb,2);
+ }else if(type==='c'){
+  const x=data.map(a=>a[0]),c=avg(x.slice(0,k)),w=3*Math.sqrt(c);
+  fixed('C',x,c,Math.max(0,c-w),c+w);
+  if(c<5)warnings.push(t.poissonSmall);
+ }else if(type==='p'||type==='np'||type==='u'){
+  const rate=sum(b.map(a=>a[1]))/sum(b.map(a=>a[0]));
+  if(type==='p'){
+   charts.push({name:'P',unit:'%',points:data.map(([n,d],i)=>{const w=3*Math.sqrt(rate*(1-rate)/n);return point(i+1,100*d/n,100*rate,100*Math.max(0,rate-w),100*Math.min(1,rate+w));})});
+  }else if(type==='np'){
+   const n=data[0][0],cl=n*rate,w=3*Math.sqrt(n*rate*(1-rate));fixed('NP',data.map(a=>a[1]),cl,Math.max(0,cl-w),Math.min(n,cl+w));
+  }else{
+   charts.push({name:'U',unit:t.perUnit,points:data.map(([n,d],i)=>{const w=3*Math.sqrt(rate/n);return point(i+1,d/n,rate,Math.max(0,rate-w),rate+w);})});
+  }
+  if(type==='u'){if(data.some(a=>a[0]*rate<5))warnings.push(t.poissonSmall);}
+  else if(data.some(a=>a[0]*rate<5||a[0]*(1-rate)<5))warnings.push(t.binomialSmall);
+  if(rate===0||type!=='u'&&rate===1)warnings.push(t.zeroWidth);
+ }
+ const all=charts.flatMap(c=>c.points.map(p=>({...p,name:c.name,unit:c.unit})));
+ const flagged=all.filter(p=>p.flag!=='inside'),baseFlagged=flagged.filter(p=>p.base).length,monitorFlagged=flagged.length-baseFlagged;
+ if(baseFlagged)warnings.push(t.baseSignals);
+ return {type,data,k,charts,all,flagged,baseFlagged,monitorFlagged,warnings:[...new Set(warnings)]};
+}
+const fmt=n=>n===0?'0':Math.abs(n)<.0001||Math.abs(n)>=1e9?n.toExponential(5):n.toLocaleString('en',{maximumSignificantDigits:8,useGrouping:false});
+const short=n=>n===0?'0':Math.abs(n)<.001||Math.abs(n)>=1e6?n.toExponential(2):n.toLocaleString('en',{maximumSignificantDigits:6,useGrouping:false});
+function fmtLim(a){const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?fmt(lo):fmt(lo)+' – '+fmt(hi);}
+function chartSvg(c,d){
+ const p=c.points,X=83,Y=17,W=545,H=218;let lo=Math.min(...p.flatMap(v=>[v.v,v.lcl,v.cl,v.ucl])),hi=Math.max(...p.flatMap(v=>[v.v,v.lcl,v.cl,v.ucl]));
+ if(hi===lo){const pad=Math.max(Math.abs(hi)*.05,1e-9);lo-=pad;hi+=pad;}else{const pad=(hi-lo)*.07;lo-=pad;hi+=pad;}
+ const x=i=>X+W*(i-1)/Math.max(1,d.data.length-1),y=v=>Y+H*(hi-v)/(hi-lo);
+ let s='';
+ for(let j=0;j<=4;j++){const yy=Y+H*j/4,val=hi-(hi-lo)*j/4;s+='<line class="grid" x1="'+X+'" y1="'+yy+'" x2="'+(X+W)+'" y2="'+yy+'"/><text text-anchor="end" x="'+(X-7)+'" y="'+(yy+4)+'">'+short(val)+'</text>';}
+ const indices=[...new Set(Array.from({length:Math.min(7,d.data.length)},(_,j)=>Math.round(1+j*(d.data.length-1)/Math.max(1,Math.min(7,d.data.length)-1))))];
+ indices.forEach(i=>s+='<text text-anchor="middle" x="'+x(i)+'" y="'+(Y+H+20)+'">'+i+'</text>');
+ s+='<path class="axis" d="M'+X+' '+Y+'V'+(Y+H)+'H'+(X+W)+'"/>';
+ if(d.k<d.data.length){const xx=x(d.k+.5);s+='<line class="phase" x1="'+xx+'" y1="'+Y+'" x2="'+xx+'" y2="'+(Y+H)+'"><title>'+t.baseline+'</title></line>';}
+ const path=key=>p.map((v,i)=>(i?'L':'M')+x(v.i).toFixed(4)+' '+y(v[key]).toFixed(4)).join(' ');
+ for(const [key,cl] of [['lcl','limit'],['ucl','limit'],['cl','center'],['v','series']])s+='<path class="'+cl+'" d="'+path(key)+'"/>';
+ p.forEach(v=>{const bad=v.flag!=='inside';s+='<circle cx="'+x(v.i)+'" cy="'+y(v.v)+'" r="'+(bad?4.1:p.length>160?1.5:2.6)+'" fill="'+(bad?'#ad372e':'#086b69')+'"><title>'+t.row+' '+v.i+': '+fmt(v.v)+' '+c.unit+' · '+t[v.flag]+'</title></circle>';});
+ s+='<text x="'+(X+W/2)+'" y="278" text-anchor="middle">'+t.row+'</text>';
+ return '<h3>'+c.name+' '+t.chartName+(c.unit?' ('+c.unit+')':'')+'</h3><p class="chartinfo">CL: '+fmtLim(p.map(v=>v.cl))+' · LCL: '+fmtLim(p.map(v=>v.lcl))+' · UCL: '+fmtLim(p.map(v=>v.ucl))+'</p><svg class="chart" viewBox="0 0 650 287" role="img" aria-label="'+c.name+' '+t.chartName+'">'+s+'</svg>';
+}
+function showRows(d){
+ const rows=$('only').checked?d.flagged:d.all;
+ $('rows').innerHTML=rows.length?rows.map(p=>'<tr class="'+(p.flag==='inside'?'':'flag')+'"><td>'+p.name+(p.unit?' ('+p.unit+')':'')+'</td><td>'+p.i+'</td><td>'+t[p.base?'base':'monitor']+'</td>'+[p.v,p.lcl,p.cl,p.ucl].map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td>'+t[p.flag]+'</td></tr>').join(''):'<tr><td colspan="8">'+t.noSignals+'</td></tr>';
+}
+function render(d){
+ $('summary').textContent=t[d.type]+' · '+t.groups+': '+d.data.length+' · '+t.baseline+': '+d.k+((d.type==='xr'||d.type==='xs')?' · n = '+d.data[0].length:'');
+ $('groupCount').textContent=d.data.length;$('baseCount').textContent=t.base+': '+d.k+' / '+t.monitor+': '+(d.data.length-d.k);
+ $('signalCount').textContent=d.flagged.length;$('signalNote').textContent=t.base+': '+d.baseFlagged+' / '+t.monitor+': '+d.monitorFlagged;
+ $('notice').textContent=d.warnings.join(' ');$('notice').hidden=!d.warnings.length;
+ $('charts').innerHTML=d.charts.map(c=>chartSvg(c,d)).join('');showRows(d);
+ $('results').hidden=false;$('detail').hidden=false;$('error').hidden=true;$('stale').hidden=true;$('status').textContent='';
+}
+function setup(){const type=$('type').value;$('description').textContent=t.descs[type];$('format').textContent=t.formats[type]+' '+t.generalFormat;}
+let current=null,previous='xr';
+function calculate(){
+ try{
+  const type=$('type').value,data=parse(type,$('data').value),s=$('baseline').value.trim(),k=s===''?data.length:Number(s);
+  if($('baseline').validity?.badInput||!Number.isInteger(k)||k<(type==='imr'?3:2)||k>data.length)throw Error(t.badBase);
+  current=analyze(type,data,k);render(current);
+ }catch(e){current=null;$('results').hidden=true;$('detail').hidden=true;$('error').textContent=e.message;$('error').hidden=false;$('stale').hidden=true;}
+}
+function reset(){$('data').value=sample($('type').value);$('baseline').value='20';$('only').checked=false;setup();calculate();}
+function invalidate(){current=null;$('results').hidden=true;$('detail').hidden=true;$('stale').hidden=false;$('error').hidden=true;}
+$('type').addEventListener('change',()=>{const isExample=$('data').value===sample(previous);previous=$('type').value;setup();if(isExample)reset();else invalidate();});
+for(const id of ['data','baseline'])$(id).addEventListener('input',invalidate);
+$('form').addEventListener('submit',e=>{e.preventDefault();calculate();});$('reset').addEventListener('click',reset);$('only').addEventListener('change',()=>{if(current)showRows(current);});
+function exportRows(d){return [[t.title],[t.type,t[d.type]],[t.groups,d.data.length],[t.baseline,d.k],[t.signals,d.flagged.length],[t.model],...d.warnings.map(v=>[v]),[],[t.chartName,t.row,t.phase,t.value,t.unit,'LCL','CL','UCL',t.status],...d.all.map(p=>[p.name,p.i,t[p.base?'base':'monitor'],p.v,p.unit,p.lcl,p.cl,p.ucl,t[p.flag]])];}
+$('csv').onclick=()=>{if(!current)return;const csv='\uFEFF'+exportRows(current).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const uri=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=uri;a.download='spc-control-chart-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(uri),1500);$('status').textContent=t.saved;};
+$('copy').onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(exportRows(current).map(r=>r.join('\t')).join('\n'));$('status').textContent=t.copied;}catch(e){$('status').textContent=t.copyfail;}};
+$('print').onclick=()=>{if(current){$('only').checked=false;showRows(current);window.print();}};
+$('type').value='xr';reset();
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">Visitor analytics settings</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">Optional visitor analytics</strong>
+<p>We use Google Analytics to understand visits and improve this site only if you consent. Calculator inputs and calculated results are not sent. Google may process cookies and device or browser information. You can change your choice at any time. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">Allow analytics</button><button id="sl-ga4-no" type="button">Decline</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/spc-control-chart-calculator/en.html", title="SPC Control Chart Calculator | Quality Engineering Tools";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script></body></html>
